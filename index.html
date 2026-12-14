@@ -38,7 +38,6 @@ body{
 }
 .container{ max-width: 560px; margin: 0 auto; padding: 0 16px; }
 
-/* ===== Fix bidi: number display ===== */
 .num-ltr{
   direction: ltr;
   unicode-bidi: isolate-override;
@@ -46,7 +45,6 @@ body{
   letter-spacing: 0;
 }
 
-/* ===== Hero ===== */
 .hero{ text-align:center; padding: 36px 0 20px; }
 .hero .badge{
   display:inline-block;
@@ -72,7 +70,6 @@ body{
   object-fit: cover;
 }
 
-/* ===== Section ===== */
 .section{ margin-top: 26px; }
 .section-head{
   display:flex; align-items:center; gap:10px;
@@ -85,7 +82,6 @@ body{
 }
 .section-head h2{ font-size: 16px; font-weight: 700; }
 
-/* ===== Group Buttons ===== */
 .groups{ display: grid; gap: 12px; }
 .group-btn{
   display:flex; align-items:center; gap: 14px;
@@ -114,7 +110,6 @@ body{
 .group-text p{ font-size: 12.5px; color: var(--muted); }
 .group-arrow{ color: var(--muted); flex-shrink: 0; }
 
-/* ===== Beneficiary ===== */
 .beneficiary{
   background: linear-gradient(135deg, var(--card2), var(--card));
   border: 1px solid var(--border);
@@ -140,7 +135,6 @@ body{
   unicode-bidi: isolate-override;
 }
 
-/* ===== Accordion ===== */
 .accordion{
   background: var(--card);
   border: 1px solid var(--border);
@@ -164,11 +158,7 @@ body{
   transition: background 0.15s;
 }
 .accordion-header:active{ background: rgba(245,197,66,0.04); }
-.accordion-title{
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+.accordion-title{ display: flex; align-items: center; gap: 10px; }
 .accordion-title .dot{
   width: 8px; height: 8px; border-radius: 50%;
   background: var(--gold);
@@ -194,7 +184,6 @@ body{
   padding: 0 12px 14px;
 }
 
-/* ===== Methods Grid ===== */
 .methods{ display: grid; grid-template-columns: 1fr; gap: 10px; }
 @media (min-width: 420px){ .methods{ grid-template-columns: 1fr 1fr; } }
 .method{
@@ -234,7 +223,6 @@ body{
   border-color: rgba(46,204,113,0.4);
 }
 
-/* ===== Upload ===== */
 .upload-card{
   background: var(--card); border: 1px solid var(--border);
   border-radius: 16px; padding: 18px;
@@ -273,21 +261,22 @@ body{
 }
 .btn-remove:disabled{ opacity: 0.5; cursor: not-allowed; }
 
-.comment-field{
-  margin-top: 16px;
-  display: none;
-}
-.comment-field.show{ display: block; }
-.comment-field label{
+.fields{ margin-top: 16px; display: none; }
+.fields.show{ display: block; }
+.field-group{ margin-bottom: 12px; }
+.field-group label{
   display: block;
   font-size: 13px;
   font-weight: 700;
   color: var(--muted);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   padding: 0 2px;
 }
-.comment-field label .opt{ color: var(--gold); font-weight: 600; }
-.comment-field textarea{
+.field-group label .req{ color: var(--error); font-weight: 800; }
+.field-group label .opt{ color: var(--gold); font-weight: 600; }
+.field-group input,
+.field-group select,
+.field-group textarea{
   width: 100%;
   background: rgba(0,0,0,0.25);
   border: 1px solid var(--border);
@@ -296,15 +285,95 @@ body{
   color: var(--text);
   font-family: inherit;
   font-size: 14px;
-  resize: vertical;
-  min-height: 70px;
   transition: border-color 0.2s;
 }
-.comment-field textarea:focus{
+.field-group textarea{ resize: vertical; min-height: 70px; }
+.field-group input:focus,
+.field-group select:focus,
+.field-group textarea:focus{
   outline: none;
   border-color: var(--gold-dark);
 }
-.comment-field textarea::placeholder{ color: var(--muted); opacity: 0.7; }
+.field-group input::placeholder,
+.field-group textarea::placeholder{
+  color: var(--muted);
+  opacity: 0.7;
+}
+.field-group select{ cursor: pointer; }
+
+/* ===== Saved name box ===== */
+.saved-name-box{
+  display: none;
+  background: rgba(46,204,113,0.08);
+  border: 1px solid rgba(46,204,113,0.25);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+.saved-name-box.show{ display: flex; }
+.saved-name-box.locked{
+  background: rgba(245,197,66,0.08);
+  border-color: rgba(245,197,66,0.25);
+}
+.saved-name-info{
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.saved-name-icon{
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(46,204,113,0.2);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.saved-name-box.locked .saved-name-icon{
+  background: rgba(245,197,66,0.2);
+}
+.saved-name-icon svg{
+  width: 16px; height: 16px;
+  stroke: var(--success);
+  fill: none;
+  stroke-width: 2.5;
+}
+.saved-name-box.locked .saved-name-icon svg{
+  stroke: var(--gold);
+}
+.saved-name-text{ flex: 1; min-width: 0; }
+.saved-name-label{
+  font-size: 11px;
+  color: var(--success);
+  font-weight: 700;
+  margin-bottom: 1px;
+  letter-spacing: 0.3px;
+}
+.saved-name-box.locked .saved-name-label{
+  color: var(--gold);
+}
+.saved-name-value{
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.saved-name-edit{
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+.saved-name-edit:active{ transform: scale(0.95); background: var(--card2); }
+.saved-name-edit.hidden{ display: none; }
 
 .btn-send-full{
   width: 100%;
@@ -342,7 +411,6 @@ body{
 .status.error{ background: rgba(231,76,60,0.12); color: var(--error); border: 1px solid rgba(231,76,60,0.3); }
 .status.loading{ background: rgba(245,197,66,0.12); color: var(--gold); border: 1px solid rgba(245,197,66,0.3); }
 
-/* ===== Toast ===== */
 .toast{
   position: fixed; bottom: 24px; left: 50%;
   transform: translateX(-50%) translateY(80px);
@@ -359,7 +427,6 @@ body{
 .toast.show{ opacity: 1; transform: translateX(-50%) translateY(0); }
 .toast svg{ width: 16px; height: 16px; flex-shrink: 0; }
 
-/* ===== Footer / Loader ===== */
 .footer{
   text-align: center; margin-top: 40px;
   color: var(--muted); font-size: 12px;
@@ -378,7 +445,6 @@ body{
 }
 .loader-caption b{ color: var(--gold); }
 
-/* ===== Uiverse Loader (Vosoone) ===== */
 .main-container {
   display: flex;
   justify-content: center;
@@ -409,7 +475,6 @@ body{
 <body>
 <div class="container">
 
-  <!-- ===== Hero ===== -->
   <header class="hero">
     <div class="badge">دفعة 22</div>
     <h1>الجمعية العمومية<br><span class="accent">للدفعة 22</span></h1>
@@ -417,7 +482,6 @@ body{
     <img class="hero-image" src="https://i.postimg.cc/k4sYtD9t/1797279545693.jpg" alt="الجمعية العمومية للدفعة 22">
   </header>
 
-  <!-- ===== Groups ===== -->
   <section class="section">
     <div class="section-head">
       <span class="dot"></span>
@@ -450,7 +514,6 @@ body{
     </div>
   </section>
 
-  <!-- ===== Payment ===== -->
   <section class="section">
     <div class="section-head">
       <span class="dot"></span>
@@ -482,13 +545,26 @@ body{
     </div>
   </section>
 
-  <!-- ===== Upload ===== -->
   <section class="section">
     <div class="section-head">
       <span class="dot"></span>
       <h2>رفع إشعار التحويل</h2>
     </div>
     <div class="upload-card">
+
+      <div class="saved-name-box" id="savedNameBox">
+        <div class="saved-name-info">
+          <div class="saved-name-icon">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <div class="saved-name-text">
+            <div class="saved-name-label" id="savedNameLabel">الاسم محفوظ</div>
+            <div class="saved-name-value" id="savedNameValue"></div>
+          </div>
+        </div>
+        <button type="button" class="saved-name-edit" id="editNameBtn">تعديل</button>
+      </div>
+
       <label for="fileInput" class="upload-zone" id="uploadZone">
         <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
         <div class="main">اضغط لاختيار الصورة</div>
@@ -503,9 +579,22 @@ body{
         </div>
       </div>
 
-      <div class="comment-field" id="commentField">
-        <label for="commentInput">تعليق <span class="opt">(اختياري)</span></label>
-        <textarea id="commentInput" placeholder="مثال: تحويل من فوري، الاسم كذا..." rows="2" maxlength="150"></textarea>
+      <div class="fields" id="fields">
+        <div class="field-group" id="nameFieldGroup">
+          <label for="nameInput">الاسم الثلاثي <span class="req">*</span></label>
+          <input type="text" id="nameInput" placeholder="مثال: محمد أحمد علي" maxlength="60" autocomplete="name" required>
+        </div>
+        <div class="field-group">
+          <label for="methodSelect">طريقة التحويل</label>
+          <select id="methodSelect">
+            <option value="فوري ← أوكاش">فوري ← أوكاش</option>
+            <option value="بنكك ← أوكاش">بنكك ← أوكاش</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="commentInput">ملاحظة إضافية <span class="opt">(اختياري)</span></label>
+          <textarea id="commentInput" placeholder="مثال: حوّلت الساعة 8 مساءً" rows="2" maxlength="150"></textarea>
+        </div>
       </div>
 
       <button type="button" class="btn-send-full" id="sendBtn" disabled>اختر صورة أولاً</button>
@@ -514,7 +603,6 @@ body{
     </div>
   </section>
 
-  <!-- ===== Footer + Loader ===== -->
   <footer class="footer">
     <div class="loader-section">
       <div class="loader-caption">بكل حب — <b>دفعة 22</b></div>
@@ -607,11 +695,31 @@ body{
   const CHAT_ID        = '5540405787';
   const ACCOUNT_NUMBER = '0968709';
   const MAX_FILE_SIZE  = 10 * 1024 * 1024;
+  const SHEET_URL      = '';
+  const NAME_KEY       = 'j22_donor_name';
+  const LOCK_KEY       = 'j22_name_locked';
 
+  /* الرقم الكامل: 24 + 0968709 + 00001 = 24096870900001 */
   const METHODS = [
-    { id:'fo', from:'فوري',  to:'أوكاش', prefix:'00001', suffix:'24' },
-    { id:'bo', from:'بنكك', to:'أوكاش', prefix:'00001', suffix:'24' },
+    { id:'fo', from:'فوري',  to:'أوكاش', prefix:'24', suffix:'00001' },
+    { id:'bo', from:'بنكك', to:'أوكاش', prefix:'24', suffix:'00001' },
   ];
+
+  /* ====== Storage helpers ====== */
+  function getSavedName(){
+    try { return localStorage.getItem(NAME_KEY) || ''; }
+    catch(_) { return ''; }
+  }
+  function saveName(name){
+    try { localStorage.setItem(NAME_KEY, name); } catch(_) {}
+  }
+  function isLocked(){
+    try { return localStorage.getItem(LOCK_KEY) === '1'; }
+    catch(_) { return false; }
+  }
+  function setLocked(){
+    try { localStorage.setItem(LOCK_KEY, '1'); } catch(_) {}
+  }
 
   /* ====== Render Methods ====== */
   const methodsEl = document.getElementById('methods');
@@ -623,11 +731,107 @@ body{
       '<div class="method-label">' + m.from +
         ' <span class="arrow">←</span> ' + m.to + '</div>' +
       '<div class="method-code num-ltr" dir="ltr" lang="en">' + full + '</div>' +
-      '<button type="button" class="method-copy" data-code="' + full + '">' +
+      '<button type="button" class="method-copy" ' +
+        'data-code="' + full + '" ' +
+        'data-from="' + m.from + '" ' +
+        'data-to="' + m.to + '">' +
         '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
         ' نسخ الرقم' +
       '</button>';
     methodsEl.appendChild(card);
+  });
+
+  /* ====== Element refs ====== */
+  const methodsToggle  = document.getElementById('methodsToggle');
+  const methodsBody    = document.getElementById('methodsBody');
+  const methodSelect   = document.getElementById('methodSelect');
+  const toast          = document.getElementById('toast');
+  const toastText      = document.getElementById('toastText');
+  const fileInput      = document.getElementById('fileInput');
+  const uploadZone     = document.getElementById('uploadZone');
+  const preview        = document.getElementById('preview');
+  const previewImg     = document.getElementById('previewImg');
+  const removeBtn      = document.getElementById('removeBtn');
+  const fields         = document.getElementById('fields');
+  const nameFieldGroup = document.getElementById('nameFieldGroup');
+  const nameInput      = document.getElementById('nameInput');
+  const commentInput   = document.getElementById('commentInput');
+  const sendBtn        = document.getElementById('sendBtn');
+  const status         = document.getElementById('status');
+  const savedNameBox   = document.getElementById('savedNameBox');
+  const savedNameVal   = document.getElementById('savedNameValue');
+  const savedNameLabel = document.getElementById('savedNameLabel');
+  const editNameBtn    = document.getElementById('editNameBtn');
+
+  let selectedFile = null;
+  let toastTimer;
+  let editingName = false;
+  let nameSaveTimer;
+
+  function showToast(msg){
+    toastText.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+  }
+
+  /* ====== Name view logic ====== */
+  function refreshNameView(){
+    const saved  = getSavedName();
+    const locked = isLocked();
+
+    if (locked && saved){
+      // Locked: show name, no edit, no input
+      savedNameVal.textContent = saved;
+      savedNameLabel.textContent = 'الاسم مقفول — بعد أول تحويل';
+      savedNameBox.classList.add('show');
+      savedNameBox.classList.add('locked');
+      editNameBtn.classList.add('hidden');
+      nameFieldGroup.style.display = 'none';
+      nameInput.value = saved;
+      editingName = false;
+      return;
+    }
+
+    if (saved && editingName){
+      // Not locked, editing: show input
+      savedNameBox.classList.remove('show');
+      nameFieldGroup.style.display = 'block';
+      if (!nameInput.value) nameInput.value = saved;
+      return;
+    }
+
+    if (saved && !editingName){
+      // Not locked, name saved: show box with edit button
+      savedNameVal.textContent = saved;
+      savedNameLabel.textContent = 'الاسم محفوظ';
+      savedNameBox.classList.add('show');
+      savedNameBox.classList.remove('locked');
+      editNameBtn.classList.remove('hidden');
+      nameFieldGroup.style.display = 'none';
+      nameInput.value = saved;
+      return;
+    }
+
+    // No saved name: show input
+    savedNameBox.classList.remove('show');
+    nameFieldGroup.style.display = 'block';
+  }
+
+  editNameBtn.addEventListener('click', () => {
+    if (isLocked()) return;
+    editingName = true;
+    refreshNameView();
+    nameInput.focus();
+  });
+
+  /* Save name as user types (debounced) */
+  nameInput.addEventListener('input', () => {
+    clearTimeout(nameSaveTimer);
+    nameSaveTimer = setTimeout(() => {
+      const v = nameInput.value.trim();
+      if (v) saveName(v);
+    }, 300);
   });
 
   /* ====== Copy Handler ====== */
@@ -655,6 +859,15 @@ body{
         document.execCommand('copy');
         document.body.removeChild(ta);
       }
+
+      const from = btn.dataset.from;
+      const to   = btn.dataset.to;
+      if (from && to && methodSelect){
+        const matchVal = from + ' ← ' + to;
+        const opt = Array.from(methodSelect.options).find(o => o.value === matchVal);
+        if (opt) methodSelect.value = matchVal;
+      }
+
       const original = btn.innerHTML;
       btn.classList.add('copied');
       btn.innerHTML =
@@ -671,37 +884,13 @@ body{
   });
 
   /* ====== Accordion ====== */
-  const methodsToggle = document.getElementById('methodsToggle');
-  const methodsBody   = document.getElementById('methodsBody');
   methodsToggle.addEventListener('click', () => {
     const isOpen = methodsToggle.classList.toggle('open');
     methodsBody.classList.toggle('open', isOpen);
     methodsToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
   });
 
-  /* ====== Toast ====== */
-  const toast = document.getElementById('toast');
-  const toastText = document.getElementById('toastText');
-  let toastTimer;
-  function showToast(msg){
-    toastText.textContent = msg;
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
-  }
-
-  /* ====== Upload Flow ====== */
-  const fileInput    = document.getElementById('fileInput');
-  const uploadZone   = document.getElementById('uploadZone');
-  const preview      = document.getElementById('preview');
-  const previewImg   = document.getElementById('previewImg');
-  const removeBtn    = document.getElementById('removeBtn');
-  const commentField = document.getElementById('commentField');
-  const commentInput = document.getElementById('commentInput');
-  const sendBtn      = document.getElementById('sendBtn');
-  const status       = document.getElementById('status');
-  let selectedFile = null;
-
+  /* ====== Status + send button ====== */
   function setStatus(text, type){
     if (!text){ status.className = 'status'; status.textContent = ''; return; }
     status.textContent = text;
@@ -718,15 +907,18 @@ body{
     }
   }
 
-  function resetFile(){
+  function resetAfterSend(){
     selectedFile = null;
     fileInput.value = '';
     preview.classList.remove('show');
     previewImg.src = '';
-    commentField.classList.remove('show');
+    commentInput.value = '';
+    editingName = false;
+    refreshNameView();
     updateSendButton();
   }
 
+  /* ====== File handling ====== */
   function handleFile(file){
     if (!file) return;
     if (!file.type.startsWith('image/')){
@@ -742,9 +934,10 @@ body{
     reader.onload = (e) => {
       previewImg.src = e.target.result;
       preview.classList.add('show');
-      commentField.classList.add('show');
+      fields.classList.add('show');
       setStatus('', '');
       updateSendButton();
+      refreshNameView();
     };
     reader.readAsDataURL(file);
   }
@@ -772,13 +965,44 @@ body{
   });
 
   removeBtn.addEventListener('click', () => {
-    resetFile();
+    selectedFile = null;
+    fileInput.value = '';
+    preview.classList.remove('show');
+    previewImg.src = '';
+    fields.classList.remove('show');
+    updateSendButton();
     setStatus('', '');
   });
+
+  /* ====== Sheets fire-and-forget ====== */
+  function pushToSheet(payload){
+    if (!SHEET_URL) return;
+    try {
+      fetch(SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+        body: new URLSearchParams(payload)
+      }).catch(() => {});
+    } catch(_) {}
+  }
 
   /* ====== Send ====== */
   sendBtn.addEventListener('click', async () => {
     if (!selectedFile) return;
+
+    const name = nameInput.value.trim();
+    if (!name){
+      showToast('اكتب اسمك أولاً');
+      nameInput.focus();
+      return;
+    }
+
+    const method  = methodSelect.value;
+    const comment = commentInput.value.trim();
+
+    // Save name explicitly before send (in case not yet saved)
+    saveName(name);
 
     sendBtn.disabled = true;
     removeBtn.disabled = true;
@@ -799,12 +1023,11 @@ body{
       let caption =
         '🧾 إشعار تحويل جديد\n' +
         '📅 ' + now + '\n' +
-        '👥 الجمعية العمومية للدفعة 22';
+        '👤 الاسم: ' + name + '\n' +
+        '🏦 الطريقة: ' + method;
+      if (comment) caption += '\n💬 ملاحظة: ' + comment;
+      caption += '\n👥 الجمعية العمومية للدفعة 22';
 
-      const comment = commentInput.value.trim();
-      if (comment){
-        caption += '\n💬 ' + comment;
-      }
       fd.append('caption', caption);
 
       const res = await fetch(
@@ -816,9 +1039,18 @@ body{
         throw new Error((data && data.description) || 'فشل الإرسال');
       }
 
+      // Lock name after successful transfer
+      setLocked();
+
+      pushToSheet({
+        name: name,
+        method: method,
+        comment: comment || '',
+        hasPhoto: '1'
+      });
+
       setStatus('✅ تم إرسال الإشعار بنجاح، شكراً لك', 'success');
-      resetFile();
-      commentInput.value = '';
+      resetAfterSend();
       showToast('تم الإرسال بنجاح');
     } catch (err){
       setStatus(
@@ -830,6 +1062,9 @@ body{
       updateSendButton();
     }
   });
+
+  /* ====== Init ====== */
+  refreshNameView();
 
 })();
 </script>
