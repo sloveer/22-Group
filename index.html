@@ -63,8 +63,7 @@ body{
 .hero-carousel{
   position: relative;
   width: 100%;
-  max-width: 300px;
-  aspect-ratio: 1 / 1;
+  max-width: 360px;
   margin: 20px auto 0;
   border-radius: 18px;
   overflow: hidden;
@@ -73,14 +72,21 @@ body{
   background: var(--card);
 }
 .hero-carousel img{
-  position: absolute;
-  inset: 0;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  display: block;
   opacity: 0;
   transition: opacity 0.9s ease;
-  display: block;
+}
+.hero-carousel img:first-child{
+  position: relative;
+  height: auto;
+}
+.hero-carousel img:not(:first-child){
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: contain;
+  background: var(--card);
 }
 .hero-carousel img.active{ opacity: 1; }
 
@@ -522,8 +528,10 @@ body{
     <p>روابط القروبات وطرق التحويل</p>
     <div class="hero-carousel" id="heroCarousel">
       <img src="https://i.postimg.cc/k4sYtD9t/1797279545693.jpg" alt="الجمعية العمومية للدفعة 22" class="active">
-      <img src="https://i.postimg.cc/BvJNxDp0/886f1ff440b5c407171147ab63295eba.jpg" alt="الجمعية العمومية للدفعة 22">
-      <img src="https://i.postimg.cc/fWPH6VWh/e20b020e4c2e8c596585fefa8f6add25.jpg" alt="الجمعية العمومية للدفعة 22">
+      <img src="https://i.postimg.cc/nzSCdbJV/1797287998239.jpg" alt="الجمعية العمومية للدفعة 22">
+      <img src="https://i.postimg.cc/G2m4J36B/1797287947014.jpg" alt="الجمعية العمومية للدفعة 22">
+      <img src="https://i.postimg.cc/rpJdrRZL/1797287918722.jpg" alt="الجمعية العمومية للدفعة 22">
+      <img src="https://i.postimg.cc/cLftdbQH/1797287845066.jpg" alt="الجمعية العمومية للدفعة 22">
     </div>
   </header>
 
@@ -860,7 +868,6 @@ body{
     const locked = isLocked();
 
     if (locked && saved){
-      // Locked (verified) state: gold box, no edit, badge next to name
       renderNameDisplay(saved, true);
       savedNameBox.classList.add('show');
       savedNameBox.classList.add('locked');
@@ -872,7 +879,6 @@ body{
     }
 
     if (saved && editingName){
-      // Editing: show input, hide box
       savedNameBox.classList.remove('show');
       nameFieldGroup.style.display = 'block';
       if (!nameInput.value) nameInput.value = saved;
@@ -880,7 +886,6 @@ body{
     }
 
     if (saved && !editingName){
-      // Saved but not yet locked: green box, edit button, no badge
       renderNameDisplay(saved, false);
       savedNameBox.classList.add('show');
       savedNameBox.classList.remove('locked');
@@ -890,7 +895,6 @@ body{
       return;
     }
 
-    // No saved name
     savedNameBox.classList.remove('show');
     nameFieldGroup.style.display = 'block';
   }
@@ -1114,7 +1118,6 @@ body{
         throw new Error((data && data.description) || 'فشل الإرسال');
       }
 
-      // Lock name after successful transfer (silent — no text change)
       setLocked();
 
       pushToSheet({
