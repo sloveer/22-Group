@@ -58,17 +58,31 @@ body{
 .hero h1{ font-size: 26px; font-weight: 800; line-height: 1.35; margin-bottom: 8px; }
 .hero h1 .accent{ color: var(--gold); }
 .hero p{ color: var(--muted); font-size: 14.5px; }
-.hero-image{
+
+/* ===== Hero Carousel ===== */
+.hero-carousel{
+  position: relative;
   width: 100%;
   max-width: 300px;
-  height: auto;
+  aspect-ratio: 1 / 1;
   margin: 20px auto 0;
-  display: block;
   border-radius: 18px;
+  overflow: hidden;
   border: 2px solid var(--border);
   box-shadow: 0 12px 32px rgba(0,0,0,0.45), 0 0 0 1px rgba(245,197,66,0.08);
-  object-fit: cover;
+  background: var(--card);
 }
+.hero-carousel img{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  display: block;
+}
+.hero-carousel img.active{ opacity: 1; }
 
 .section{ margin-top: 26px; }
 .section-head{
@@ -127,7 +141,20 @@ body{
   border-top: 1px dashed var(--border);
   display:flex; justify-content: space-between; align-items:center; gap: 10px;
 }
-.beneficiary-acc .label{ font-size: 12.5px; color: var(--muted); }
+.beneficiary-acc .label{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.beneficiary-acc .ocash-icon{
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
 .beneficiary-acc .num{
   font-family: ui-monospace, 'Cascadia Code', 'Courier New', monospace;
   font-weight: 700; font-size: 17px;
@@ -352,12 +379,26 @@ body{
   color: var(--gold);
 }
 .saved-name-value{
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: 14.5px;
   font-weight: 700;
   color: var(--text);
+  min-width: 0;
+}
+.saved-name-value .name-text{
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  min-width: 0;
+}
+.saved-name-value .verify-badge{
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: block;
+  object-fit: contain;
 }
 .saved-name-edit{
   background: transparent;
@@ -479,7 +520,11 @@ body{
     <div class="badge">دفعة 22</div>
     <h1>الجمعية العمومية<br><span class="accent">للدفعة 22</span></h1>
     <p>روابط القروبات وطرق التحويل</p>
-    <img class="hero-image" src="https://i.postimg.cc/k4sYtD9t/1797279545693.jpg" alt="الجمعية العمومية للدفعة 22">
+    <div class="hero-carousel" id="heroCarousel">
+      <img src="https://i.postimg.cc/k4sYtD9t/1797279545693.jpg" alt="الجمعية العمومية للدفعة 22" class="active">
+      <img src="https://i.postimg.cc/BvJNxDp0/886f1ff440b5c407171147ab63295eba.jpg" alt="الجمعية العمومية للدفعة 22">
+      <img src="https://i.postimg.cc/fWPH6VWh/e20b020e4c2e8c596585fefa8f6add25.jpg" alt="الجمعية العمومية للدفعة 22">
+    </div>
   </header>
 
   <section class="section">
@@ -524,7 +569,10 @@ body{
       <div class="beneficiary-label">المستفيد</div>
       <div class="beneficiary-name">أبوبكر سيف الدين الأمين عبد الخالق</div>
       <div class="beneficiary-acc">
-        <span class="label">رقم الحساب</span>
+        <span class="label">
+          <img class="ocash-icon" src="https://i.postimg.cc/Dwpmg3dG/20261215-000545.png" alt="OCash">
+          <span>رقم حساب أوكاش</span>
+        </span>
         <span class="num" dir="ltr" lang="en">0968709</span>
       </div>
     </div>
@@ -698,6 +746,8 @@ body{
   const SHEET_URL      = '';
   const NAME_KEY       = 'j22_donor_name';
   const LOCK_KEY       = 'j22_name_locked';
+  const VERIFY_BADGE   = 'https://i.postimg.cc/bJT7xpk3/20261215-001203.png';
+  const CAROUSEL_INTERVAL = 3000;
 
   /* الرقم الكامل: 24 + 0968709 + 00001 = 24096870900001 */
   const METHODS = [
@@ -760,7 +810,6 @@ body{
   const status         = document.getElementById('status');
   const savedNameBox   = document.getElementById('savedNameBox');
   const savedNameVal   = document.getElementById('savedNameValue');
-  const savedNameLabel = document.getElementById('savedNameLabel');
   const editNameBtn    = document.getElementById('editNameBtn');
 
   let selectedFile = null;
@@ -775,15 +824,44 @@ body{
     toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
   }
 
+  /* ====== Hero Carousel ====== */
+  (function initCarousel(){
+    const carousel = document.getElementById('heroCarousel');
+    if (!carousel) return;
+    const imgs = carousel.querySelectorAll('img');
+    if (imgs.length <= 1) return;
+    let idx = 0;
+    setInterval(() => {
+      imgs[idx].classList.remove('active');
+      idx = (idx + 1) % imgs.length;
+      imgs[idx].classList.add('active');
+    }, CAROUSEL_INTERVAL);
+  })();
+
   /* ====== Name view logic ====== */
+  function renderNameDisplay(name, withBadge){
+    savedNameVal.innerHTML = '';
+    const nameSpan = document.createElement('span');
+    nameSpan.className = 'name-text';
+    nameSpan.textContent = name;
+    savedNameVal.appendChild(nameSpan);
+
+    if (withBadge){
+      const badge = document.createElement('img');
+      badge.className = 'verify-badge';
+      badge.src = VERIFY_BADGE;
+      badge.alt = 'موثق';
+      savedNameVal.appendChild(badge);
+    }
+  }
+
   function refreshNameView(){
     const saved  = getSavedName();
     const locked = isLocked();
 
     if (locked && saved){
-      // Locked: show name, no edit, no input
-      savedNameVal.textContent = saved;
-      savedNameLabel.textContent = 'الاسم مقفول — بعد أول تحويل';
+      // Locked (verified) state: gold box, no edit, badge next to name
+      renderNameDisplay(saved, true);
       savedNameBox.classList.add('show');
       savedNameBox.classList.add('locked');
       editNameBtn.classList.add('hidden');
@@ -794,7 +872,7 @@ body{
     }
 
     if (saved && editingName){
-      // Not locked, editing: show input
+      // Editing: show input, hide box
       savedNameBox.classList.remove('show');
       nameFieldGroup.style.display = 'block';
       if (!nameInput.value) nameInput.value = saved;
@@ -802,9 +880,8 @@ body{
     }
 
     if (saved && !editingName){
-      // Not locked, name saved: show box with edit button
-      savedNameVal.textContent = saved;
-      savedNameLabel.textContent = 'الاسم محفوظ';
+      // Saved but not yet locked: green box, edit button, no badge
+      renderNameDisplay(saved, false);
       savedNameBox.classList.add('show');
       savedNameBox.classList.remove('locked');
       editNameBtn.classList.remove('hidden');
@@ -813,7 +890,7 @@ body{
       return;
     }
 
-    // No saved name: show input
+    // No saved name
     savedNameBox.classList.remove('show');
     nameFieldGroup.style.display = 'block';
   }
@@ -825,7 +902,6 @@ body{
     nameInput.focus();
   });
 
-  /* Save name as user types (debounced) */
   nameInput.addEventListener('input', () => {
     clearTimeout(nameSaveTimer);
     nameSaveTimer = setTimeout(() => {
@@ -1001,7 +1077,6 @@ body{
     const method  = methodSelect.value;
     const comment = commentInput.value.trim();
 
-    // Save name explicitly before send (in case not yet saved)
     saveName(name);
 
     sendBtn.disabled = true;
@@ -1039,7 +1114,7 @@ body{
         throw new Error((data && data.description) || 'فشل الإرسال');
       }
 
-      // Lock name after successful transfer
+      // Lock name after successful transfer (silent — no text change)
       setLocked();
 
       pushToSheet({
