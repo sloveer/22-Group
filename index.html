@@ -1107,7 +1107,11 @@ body{
       if (comment) caption += '\n💬 ملاحظة: ' + comment;
       caption += '\n👥 الجمعية العمومية للدفعة 22';
 
-      fd.append('caption', caption);
+      fd.append('reply_markup', JSON.stringify({
+  inline_keyboard: [[
+    { text: "✅ تأكيد الإشعار", callback_data: "confirm_receipt" }
+  ]]
+}));
 
       const res = await fetch(
         'https://api.telegram.org/bot' + BOT_TOKEN + '/sendPhoto',
