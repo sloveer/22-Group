@@ -102,16 +102,33 @@ body{
 }
 .section-head h2{ font-size: 16px; font-weight: 700; }
 
+/* ===== Glow Keyframes ===== */
+@keyframes glowPulseGold {
+  0%, 100% { box-shadow: 0 0 10px rgba(245,197,66,0.22), 0 0 22px rgba(245,197,66,0.10); }
+  50% { box-shadow: 0 0 18px rgba(245,197,66,0.42), 0 0 36px rgba(245,197,66,0.18); }
+}
+@keyframes glowPulseGreen {
+  0%, 100% { box-shadow: 0 0 10px rgba(37,211,102,0.22), 0 0 22px rgba(37,211,102,0.10); }
+  50% { box-shadow: 0 0 18px rgba(37,211,102,0.42), 0 0 36px rgba(37,211,102,0.18); }
+}
+@keyframes glowPulseRed {
+  0%, 100% { box-shadow: 0 0 10px rgba(231,76,60,0.22), 0 0 22px rgba(231,76,60,0.10); }
+  50% { box-shadow: 0 0 18px rgba(231,76,60,0.42), 0 0 36px rgba(231,76,60,0.18); }
+}
+
+/* ===== Group Buttons (glow) ===== */
 .groups{ display: grid; gap: 12px; }
 .group-btn{
   display:flex; align-items:center; gap: 14px;
   background: var(--card); border: 1px solid var(--border);
   border-radius: 16px; padding: 16px;
   text-decoration: none; color: var(--text);
-  transition: all 0.2s ease;
+  transition: all 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   position: relative; overflow: hidden;
+  box-shadow: 0 0 10px rgba(245,197,66,0.20), 0 0 22px rgba(245,197,66,0.08);
+  animation: glowPulseGold 3.2s ease-in-out infinite;
 }
-.group-btn:active{ transform: scale(0.98); }
+.group-btn:active{ transform: scale(0.98); border-color: rgba(245,197,66,0.6); }
 .group-btn::before{
   content:''; position:absolute; inset:0;
   background: linear-gradient(135deg, rgba(37,211,102,0.08), transparent 60%);
@@ -168,6 +185,7 @@ body{
   unicode-bidi: isolate-override;
 }
 
+/* ===== Accordion (glow header) ===== */
 .accordion{
   background: var(--card);
   border: 1px solid var(--border);
@@ -188,7 +206,9 @@ body{
   cursor: pointer;
   font-size: 15px;
   font-weight: 700;
-  transition: background 0.15s;
+  transition: background 0.15s, box-shadow 0.25s ease;
+  box-shadow: 0 0 10px rgba(245,197,66,0.18), 0 0 22px rgba(245,197,66,0.08);
+  animation: glowPulseGold 3.4s ease-in-out infinite;
 }
 .accordion-header:active{ background: rgba(245,197,66,0.04); }
 .accordion-title{ display: flex; align-items: center; gap: 10px; }
@@ -217,8 +237,8 @@ body{
   padding: 0 12px 14px;
 }
 
+/* ===== Consolidated Method Card ===== */
 .methods{ display: grid; grid-template-columns: 1fr; gap: 10px; }
-@media (min-width: 420px){ .methods{ grid-template-columns: 1fr 1fr; } }
 .method{
   background: var(--card2); border: 1px solid var(--border);
   border-radius: 14px; padding: 14px;
@@ -228,54 +248,119 @@ body{
 .method-label{
   display:flex; align-items:center; justify-content:center; gap: 6px;
   font-size: 13px; font-weight: 700; color: var(--muted);
-  margin-bottom: 8px; text-align: center;
+  margin-bottom: 10px; text-align: center;
+}
+.method-label-multi{
+  flex-direction: column;
+  gap: 4px;
 }
 .method-label .arrow{ color: var(--gold); font-size: 14px; }
 .method-code{
   font-family: ui-monospace, 'Cascadia Code', 'Courier New', monospace;
-  font-size: 15px; font-weight: 700;
+  font-size: 16px; font-weight: 800;
   text-align: center; color: var(--text);
-  padding: 8px 6px; background: rgba(0,0,0,0.25); border-radius: 8px;
+  padding: 10px 8px; background: rgba(0,0,0,0.28); border-radius: 8px;
   word-break: break-all;
   direction: ltr;
   unicode-bidi: isolate-override;
   letter-spacing: 0;
 }
 .method-copy{
-  width: 100%; margin-top: 10px; padding: 9px;
+  width: 100%; margin-top: 10px; padding: 10px;
   background: rgba(245,197,66,0.12); color: var(--gold);
   border: 1px solid rgba(245,197,66,0.3);
-  border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 13px;
-  cursor: pointer; transition: all 0.15s;
+  border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 13.5px;
+  cursor: pointer; transition: all 0.15s, box-shadow 0.25s ease;
   display:flex; align-items:center; justify-content:center; gap: 6px;
+  box-shadow: 0 0 10px rgba(245,197,66,0.20), 0 0 22px rgba(245,197,66,0.08);
+  animation: glowPulseGold 3.1s ease-in-out infinite;
 }
 .method-copy:active{ transform: scale(0.97); background: rgba(245,197,66,0.2); }
 .method-copy.copied{
   background: rgba(46,204,113,0.15);
   color: var(--success);
   border-color: rgba(46,204,113,0.4);
+  box-shadow: 0 0 14px rgba(46,204,113,0.35), 0 0 28px rgba(46,204,113,0.16);
+  animation: glowPulseGreen 2.4s ease-in-out infinite;
 }
 
+/* ===== Upload Card ===== */
 .upload-card{
   background: var(--card); border: 1px solid var(--border);
   border-radius: 16px; padding: 18px;
 }
-.upload-zone{
-  border: 2px dashed var(--border);
-  border-radius: 14px; padding: 26px 14px;
-  text-align: center; cursor: pointer;
-  transition: all 0.2s;
-  background: rgba(0,0,0,0.15);
-  display: block;
+
+/* ===== Ma7moud344 Folder Upload ===== */
+.folder-upload-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 20px;
+  background: linear-gradient(135deg, #6dd5ed, #2193b0);
+  border-radius: 15px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.2s;
+  user-select: none;
 }
-.upload-zone:active{ border-color: var(--gold-dark); background: rgba(245,197,66,0.05); }
-.upload-zone.dragover{ border-color: var(--gold); background: rgba(245,197,66,0.08); }
-.upload-zone svg{
-  width: 42px; height: 42px; stroke: var(--muted);
-  fill: none; stroke-width: 1.8; margin-bottom: 10px;
+.folder-upload-box.dragover {
+  outline: 3px dashed var(--gold);
+  transform: scale(1.02);
 }
-.upload-zone .main{ font-size: 14.5px; font-weight: 700; margin-bottom: 4px; }
-.upload-zone .sub{ font-size: 12.5px; color: var(--muted); }
+.folder {
+  position: relative;
+  animation: float 2.5s infinite ease-in-out;
+  transition: transform 0.3s ease;
+}
+.folder-upload-box:hover .folder {
+  transform: scale(1.05);
+}
+.folder .top {
+  background: linear-gradient(135deg, #ff9a56, #ff6f56);
+  width: 80px;
+  height: 20px;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 2;
+}
+.folder .bottom {
+  background: linear-gradient(135deg, #ffe563, #ffc663);
+  width: 120px;
+  height: 80px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+  border-radius: 0 10px 10px 10px;
+  position: relative;
+  top: -10px;
+}
+.custom-file-upload {
+  font-size: 1.05em;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  margin-top: 14px;
+  padding: 13px 22px;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: background 0.3s ease;
+  display: inline-block;
+  width: 220px;
+}
+.custom-file-upload:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+.custom-file-upload input[type="file"] {
+  display: none;
+}
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
 
 .preview{ margin-top: 14px; display: none; }
 .preview.show{ display: block; }
@@ -285,14 +370,18 @@ body{
   border: 1px solid var(--border); display: block;
 }
 .preview-actions{ display:flex; gap: 10px; margin-top: 10px; }
+
+/* ===== Remove button (glow red) ===== */
 .btn-remove{
   flex: 1; padding: 10px; border-radius: 10px;
   font-family: inherit; font-weight: 700; font-size: 13.5px;
-  cursor: pointer; transition: all 0.15s;
+  cursor: pointer; transition: all 0.15s, box-shadow 0.25s ease;
   background: rgba(231,76,60,0.12); color: var(--error);
   border: 1px solid rgba(231,76,60,0.3);
+  box-shadow: 0 0 10px rgba(231,76,60,0.20), 0 0 22px rgba(231,76,60,0.08);
+  animation: glowPulseRed 3.5s ease-in-out infinite;
 }
-.btn-remove:disabled{ opacity: 0.5; cursor: not-allowed; }
+.btn-remove:disabled{ opacity: 0.5; cursor: not-allowed; animation: none; box-shadow: none; }
 
 .fields{ margin-top: 16px; display: none; }
 .fields.show{ display: block; }
@@ -387,6 +476,7 @@ body{
 .saved-name-value{
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
   font-size: 14.5px;
   font-weight: 700;
@@ -394,9 +484,8 @@ body{
   min-width: 0;
 }
 .saved-name-value .name-text{
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  word-break: break-word;
+  line-height: 1.45;
   min-width: 0;
 }
 .saved-name-value .verify-badge{
@@ -406,6 +495,8 @@ body{
   display: block;
   object-fit: contain;
 }
+
+/* ===== Edit name button (glow) ===== */
 .saved-name-edit{
   background: transparent;
   border: 1px solid var(--border);
@@ -417,11 +508,14 @@ body{
   border-radius: 8px;
   cursor: pointer;
   flex-shrink: 0;
-  transition: all 0.15s;
+  transition: all 0.15s, box-shadow 0.25s ease;
+  box-shadow: 0 0 8px rgba(245,197,66,0.18), 0 0 18px rgba(245,197,66,0.08);
+  animation: glowPulseGold 3.6s ease-in-out infinite;
 }
 .saved-name-edit:active{ transform: scale(0.95); background: var(--card2); }
-.saved-name-edit.hidden{ display: none; }
+.saved-name-edit.hidden{ display: none; animation: none; box-shadow: none; }
 
+/* ===== Main send button (glow) ===== */
 .btn-send-full{
   width: 100%;
   margin-top: 14px;
@@ -434,17 +528,21 @@ body{
   font-weight: 800;
   font-size: 15px;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all 0.15s, box-shadow 0.25s ease;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  box-shadow: 0 0 14px rgba(245,197,66,0.35), 0 0 30px rgba(245,197,66,0.15);
+  animation: glowPulseGold 2.8s ease-in-out infinite;
 }
 .btn-send-full:disabled{
   opacity: 0.4;
   cursor: not-allowed;
   background: var(--card2);
   color: var(--muted);
+  animation: none;
+  box-shadow: none;
 }
 .btn-send-full:active:not(:disabled){ transform: scale(0.98); }
 
@@ -467,13 +565,103 @@ body{
   border: 1px solid var(--border);
   box-shadow: 0 8px 24px rgba(0,0,0,0.4);
   opacity: 0; transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  pointer-events: none; z-index: 1000;
+  pointer-events: none; z-index: 2500;
   display:flex; align-items:center; gap: 8px;
   max-width: calc(100vw - 40px);
 }
 .toast.show{ opacity: 1; transform: translateX(-50%) translateY(0); }
 .toast svg{ width: 16px; height: 16px; flex-shrink: 0; }
 
+/* ===== Loading Overlay (KSAplay loader) ===== */
+.loading-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 12, 17, 0.82);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.loading-overlay.show{
+  opacity: 1;
+  pointer-events: auto;
+}
+.ksa-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+}
+.ksa-loading-text {
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  margin-left: 6px;
+  direction: rtl;
+}
+.ksa-dot {
+  margin-left: 2px;
+  animation: blink 1.5s infinite;
+}
+.ksa-dot:nth-child(2) { animation-delay: 0.3s; }
+.ksa-dot:nth-child(3) { animation-delay: 0.6s; }
+.loading-bar-background {
+  --height: 30px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 5px;
+  width: 220px;
+  height: var(--height);
+  background-color: #212121;
+  box-shadow: #0c0c0c -2px 2px 4px 0px inset;
+  border-radius: calc(var(--height) / 2);
+}
+.loading-bar {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  --height: 20px;
+  width: 0%;
+  height: var(--height);
+  overflow: hidden;
+  background: rgb(222, 74, 15);
+  background: linear-gradient(0deg, rgba(222, 74, 15, 1) 0%, rgba(249, 199, 79, 1) 100%);
+  border-radius: calc(var(--height) / 2);
+  animation: loadingBar 4s ease-out infinite;
+}
+.white-bars-container {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.white-bar {
+  background: rgb(255, 255, 255);
+  background: linear-gradient(-45deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 70%);
+  width: 10px;
+  height: 45px;
+  opacity: 0.3;
+  rotate: 45deg;
+}
+@keyframes loadingBar {
+  0% { width: 0; }
+  80% { width: 100%; }
+  100% { width: 100%; }
+}
+@keyframes blink {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* ===== Footer / Chip Loader ===== */
 .footer{
   text-align: center; margin-top: 40px;
   color: var(--muted); font-size: 12px;
@@ -492,13 +680,13 @@ body{
 }
 .loader-caption b{ color: var(--gold); }
 
-.main-container {
+.chip-main-container {
   display: flex;
   justify-content: center;
   align-items: center;
   width: 100%;
 }
-.loader { width: 100%; }
+.chip-loader { width: 100%; }
 .trace-bg { stroke: #333; stroke-width: 1.8; fill: none; }
 .trace-flow {
   stroke-width: 1.8;
@@ -517,9 +705,22 @@ body{
 .chip-body { rx: 20; ry: 20; }
 .chip-text { font-weight: bold; letter-spacing: 1px; }
 .chip-pin { stroke: #444; stroke-width: 0.5; filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.6)); }
+
+/* ===== Reduced motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  .group-btn,
+  .accordion-header,
+  .method-copy,
+  .btn-remove,
+  .saved-name-edit,
+  .btn-send-full {
+    animation: none !important;
+  }
+}
 </style>
 </head>
 <body>
+
 <div class="container">
 
   <header class="hero">
@@ -621,12 +822,16 @@ body{
         <button type="button" class="saved-name-edit" id="editNameBtn">تعديل</button>
       </div>
 
-      <label for="fileInput" class="upload-zone" id="uploadZone">
-        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
-        <div class="main">اضغط لاختيار الصورة</div>
-        <div class="sub">أو اسحب الصورة هنا</div>
+      <div class="folder-upload-box" id="uploadZone">
+        <div class="folder">
+          <div class="top"></div>
+          <div class="bottom"></div>
+        </div>
+        <label class="custom-file-upload" for="fileInput">
+          اختر صورة الإشعار
+        </label>
         <input type="file" id="fileInput" accept="image/*" hidden>
-      </label>
+      </div>
 
       <div class="preview" id="preview">
         <img id="previewImg" alt="معاينة الإشعار">
@@ -637,8 +842,8 @@ body{
 
       <div class="fields" id="fields">
         <div class="field-group" id="nameFieldGroup">
-          <label for="nameInput">الاسم الثلاثي <span class="req">*</span></label>
-          <input type="text" id="nameInput" placeholder="مثال: محمد أحمد علي" maxlength="60" autocomplete="name" required>
+          <label for="nameInput">الاسم الثلاثي <span class="req">*</span> <span class="opt">(ثلاثي فما فوق)</span></label>
+          <input type="text" id="nameInput" placeholder="مثال: محمد أحمد علي" maxlength="200" autocomplete="name" required>
         </div>
         <div class="field-group">
           <label for="methodSelect">طريقة التحويل</label>
@@ -662,8 +867,8 @@ body{
   <footer class="footer">
     <div class="loader-section">
       <div class="loader-caption">بكل حب — <b>دفعة 22</b></div>
-      <div class="main-container">
-        <div class="loader">
+      <div class="chip-main-container">
+        <div class="chip-loader">
           <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="chipGradient" x1="0" y1="0" x2="0" y2="1">
@@ -737,6 +942,31 @@ body{
 
 </div>
 
+<!-- ===== Loading Overlay ===== -->
+<div class="loading-overlay" id="loadingOverlay" aria-hidden="true">
+  <div class="ksa-loader">
+    <div class="ksa-loading-text">
+      جاري الإرسال<span class="ksa-dot">.</span><span class="ksa-dot">.</span><span class="ksa-dot">.</span>
+    </div>
+    <div class="loading-bar-background">
+      <div class="loading-bar">
+        <div class="white-bars-container">
+          <div class="white-bar"></div>
+          <div class="white-bar"></div>
+          <div class="white-bar"></div>
+          <div class="white-bar"></div>
+          <div class="white-bar"></div>
+          <div class="white-bar"></div>
+          <div class="white-bar"></div>
+          <div class="white-bar"></div>
+          <div class="white-bar"></div>
+          <div class="white-bar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
   <span id="toastText">تم النسخ</span>
@@ -750,18 +980,13 @@ body{
   const BOT_TOKEN      = '8591480323:AAGEByTBEsMtc2UMjxItTcSZlVQTfEo20a8';
   const CHAT_ID        = '5540405787';
   const ACCOUNT_NUMBER = '0968709';
-  const MAX_FILE_SIZE  = 10 * 1024 * 1024;
+  const FULL_METHOD_CODE = '24' + ACCOUNT_NUMBER + '00001'; // 24096870900001
+  const MAX_FILE_SIZE  = 50 * 1024 * 1024;
   const SHEET_URL      = '';
   const NAME_KEY       = 'j22_donor_name';
   const LOCK_KEY       = 'j22_name_locked';
   const VERIFY_BADGE   = 'https://i.postimg.cc/bJT7xpk3/20261215-001203.png';
   const CAROUSEL_INTERVAL = 3000;
-
-  /* الرقم الكامل: 24 + 0968709 + 00001 = 24096870900001 */
-  const METHODS = [
-    { id:'fo', from:'فوري',  to:'أوكاش', prefix:'24', suffix:'00001' },
-    { id:'bo', from:'بنكك', to:'أوكاش', prefix:'24', suffix:'00001' },
-  ];
 
   /* ====== Storage helpers ====== */
   function getSavedName(){
@@ -779,25 +1004,23 @@ body{
     try { localStorage.setItem(LOCK_KEY, '1'); } catch(_) {}
   }
 
-  /* ====== Render Methods ====== */
+  /* ====== Render Consolidated Method ====== */
   const methodsEl = document.getElementById('methods');
-  METHODS.forEach(m => {
-    const full = m.prefix + ACCOUNT_NUMBER + m.suffix;
+  if (methodsEl){
     const card = document.createElement('div');
     card.className = 'method';
     card.innerHTML =
-      '<div class="method-label">' + m.from +
-        ' <span class="arrow">←</span> ' + m.to + '</div>' +
-      '<div class="method-code num-ltr" dir="ltr" lang="en">' + full + '</div>' +
-      '<button type="button" class="method-copy" ' +
-        'data-code="' + full + '" ' +
-        'data-from="' + m.from + '" ' +
-        'data-to="' + m.to + '">' +
+      '<div class="method-label method-label-multi">' +
+        '<div>فوري <span class="arrow">←</span> أوكاش</div>' +
+        '<div>بنكك <span class="arrow">←</span> أوكاش</div>' +
+      '</div>' +
+      '<div class="method-code num-ltr" dir="ltr" lang="en">' + FULL_METHOD_CODE + '</div>' +
+      '<button type="button" class="method-copy" data-code="' + FULL_METHOD_CODE + '">' +
         '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
         ' نسخ الرقم' +
       '</button>';
     methodsEl.appendChild(card);
-  });
+  }
 
   /* ====== Element refs ====== */
   const methodsToggle  = document.getElementById('methodsToggle');
@@ -819,6 +1042,7 @@ body{
   const savedNameBox   = document.getElementById('savedNameBox');
   const savedNameVal   = document.getElementById('savedNameValue');
   const editNameBtn    = document.getElementById('editNameBtn');
+  const loadingOverlay = document.getElementById('loadingOverlay');
 
   let selectedFile = null;
   let toastTimer;
@@ -852,6 +1076,7 @@ body{
     const nameSpan = document.createElement('span');
     nameSpan.className = 'name-text';
     nameSpan.textContent = name;
+    nameSpan.title = name;
     savedNameVal.appendChild(nameSpan);
 
     if (withBadge){
@@ -909,7 +1134,7 @@ body{
   nameInput.addEventListener('input', () => {
     clearTimeout(nameSaveTimer);
     nameSaveTimer = setTimeout(() => {
-      const v = nameInput.value.trim();
+      const v = nameInput.value.trim().replace(/\s+/g, ' ');
       if (v) saveName(v);
     }, 300);
   });
@@ -938,14 +1163,6 @@ body{
         ta.setSelectionRange(0, code.length);
         document.execCommand('copy');
         document.body.removeChild(ta);
-      }
-
-      const from = btn.dataset.from;
-      const to   = btn.dataset.to;
-      if (from && to && methodSelect){
-        const matchVal = from + ' ← ' + to;
-        const opt = Array.from(methodSelect.options).find(o => o.value === matchVal);
-        if (opt) methodSelect.value = matchVal;
       }
 
       const original = btn.innerHTML;
@@ -992,6 +1209,7 @@ body{
     fileInput.value = '';
     preview.classList.remove('show');
     previewImg.src = '';
+    previewImg.style.display = 'block';
     commentInput.value = '';
     editingName = false;
     refreshNameView();
@@ -999,23 +1217,39 @@ body{
   }
 
   /* ====== File handling ====== */
+  function isImageFile(file){
+    if (!file) return false;
+    if (file.type && file.type.startsWith('image/')) return true;
+    return /\.(jpe?g|png|webp|gif|bmp|heic|heif|avif)$/i.test(file.name || '');
+  }
+
   function handleFile(file){
     if (!file) return;
-    if (!file.type.startsWith('image/')){
+    if (!isImageFile(file)){
       showToast('يجب اختيار صورة');
       return;
     }
     if (file.size > MAX_FILE_SIZE){
-      showToast('الصورة كبيرة جداً (الحد 10 ميجا)');
+      showToast('الصورة كبيرة جداً (الحد 50 ميجا)');
       return;
     }
     selectedFile = file;
     const reader = new FileReader();
     reader.onload = (e) => {
+      previewImg.style.display = 'block';
       previewImg.src = e.target.result;
+      previewImg.onerror = () => {
+        previewImg.style.display = 'none';
+      };
       preview.classList.add('show');
       fields.classList.add('show');
       setStatus('', '');
+      updateSendButton();
+      refreshNameView();
+    };
+    reader.onerror = () => {
+      preview.classList.add('show');
+      fields.classList.add('show');
       updateSendButton();
       refreshNameView();
     };
@@ -1049,10 +1283,124 @@ body{
     fileInput.value = '';
     preview.classList.remove('show');
     previewImg.src = '';
+    previewImg.style.display = 'block';
     fields.classList.remove('show');
     updateSendButton();
     setStatus('', '');
   });
+
+  /* ====== Image preparation ====== */
+  function prepareImage(file){
+    return new Promise((resolve) => {
+      let resolved = false;
+      const finish = (result) => {
+        if (resolved) return;
+        resolved = true;
+        resolve(result);
+      };
+
+      const okTypes = ['image/jpeg', 'image/png', 'image/webp'];
+      if (file.size < 200 * 1024 && okTypes.indexOf(file.type) !== -1){
+        finish({ file: file, isImage: true });
+        return;
+      }
+
+      const img = new Image();
+      const timer = setTimeout(() => {
+        finish({ file: file, isImage: false });
+      }, 15000);
+
+      img.onload = () => {
+        try {
+          const MAX_SIDE = 1600;
+          let w = img.naturalWidth || img.width;
+          let h = img.naturalHeight || img.height;
+          if (!w || !h){
+            clearTimeout(timer);
+            finish({ file: file, isImage: false });
+            return;
+          }
+          if (w > MAX_SIDE || h > MAX_SIDE){
+            const ratio = Math.min(MAX_SIDE / w, MAX_SIDE / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+
+          canvas.toBlob((blob) => {
+            clearTimeout(timer);
+            if (!blob){
+              finish({ file: file, isImage: false });
+              return;
+            }
+            if (blob.size > 4 * 1024 * 1024){
+              canvas.toBlob((blob2) => {
+                if (blob2){
+                  finish({
+                    file: new File([blob2], 'receipt.jpg', { type: 'image/jpeg' }),
+                    isImage: true
+                  });
+                } else {
+                  finish({
+                    file: new File([blob], 'receipt.jpg', { type: 'image/jpeg' }),
+                    isImage: true
+                  });
+                }
+              }, 'image/jpeg', 0.6);
+            } else {
+              finish({
+                file: new File([blob], 'receipt.jpg', { type: 'image/jpeg' }),
+                isImage: true
+              });
+            }
+          }, 'image/jpeg', 0.85);
+        } catch (_e){
+          clearTimeout(timer);
+          finish({ file: file, isImage: false });
+        }
+      };
+
+      img.onerror = () => {
+        clearTimeout(timer);
+        finish({ file: file, isImage: false });
+      };
+
+      try {
+        img.src = URL.createObjectURL(file);
+      } catch (_e){
+        clearTimeout(timer);
+        finish({ file: file, isImage: false });
+      }
+    });
+  }
+
+  /* ====== Fetch with timeout ====== */
+  function fetchWithTimeout(url, options, timeoutMs){
+    return new Promise((resolve, reject) => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => {
+        try { controller.abort(); } catch(_) {}
+        reject(new Error('انتهت المهلة — الاتصال بطيء، حاول مرة أخرى'));
+      }, timeoutMs);
+
+      fetch(url, Object.assign({}, options, { signal: controller.signal }))
+        .then((res) => { clearTimeout(timer); resolve(res); })
+        .catch((err) => {
+          clearTimeout(timer);
+          if (err && err.name === 'AbortError'){
+            reject(new Error('انتهت المهلة — جرب مرة أخرى'));
+          } else {
+            reject(err);
+          }
+        });
+    });
+  }
 
   /* ====== Sheets fire-and-forget ====== */
   function pushToSheet(payload){
@@ -1071,13 +1419,16 @@ body{
   sendBtn.addEventListener('click', async () => {
     if (!selectedFile) return;
 
-    const name = nameInput.value.trim();
-    if (!name){
-      showToast('اكتب اسمك أولاً');
+    const rawName = nameInput.value.trim().replace(/\s+/g, ' ');
+    const words = rawName.split(' ').filter(Boolean);
+    if (words.length < 3){
+      showToast('الاسم يجب أن يكون ثلاثي على الأقل');
+      setStatus('⚠️ اكتب الاسم الثلاثي على الأقل (3 كلمات)', 'error');
       nameInput.focus();
       return;
     }
 
+    const name = rawName;
     const method  = methodSelect.value;
     const comment = commentInput.value.trim();
 
@@ -1086,12 +1437,11 @@ body{
     sendBtn.disabled = true;
     removeBtn.disabled = true;
     sendBtn.textContent = 'جاري الإرسال...';
-    setStatus('جاري إرسال الإشعار...', 'loading');
+    loadingOverlay.classList.add('show');
+    setStatus('', '');
 
     try {
-      const fd = new FormData();
-      fd.append('chat_id', CHAT_ID);
-      fd.append('photo', selectedFile);
+      const prepared = await prepareImage(selectedFile);
 
       const now = new Date().toLocaleString('ar-EG', {
         timeZone: 'Africa/Khartoum',
@@ -1106,24 +1456,107 @@ body{
         '🏦 الطريقة: ' + method;
       if (comment) caption += '\n💬 ملاحظة: ' + comment;
       caption += '\n👥 الجمعية العمومية للدفعة 22';
-      fd.append('caption', caption);
-      fd.append('reply_markup', JSON.stringify({
-  inline_keyboard: [[
-    { text: "✅ تأكيد الإشعار", callback_data: "confirm_receipt" }
-  ]]
-}));
 
-      const res = await fetch(
-        'https://api.telegram.org/bot' + BOT_TOKEN + '/sendPhoto',
-        { method: 'POST', body: fd }
-      );
-      const data = await res.json();
-      if (!res.ok || !data.ok){
-        throw new Error((data && data.description) || 'فشل الإرسال');
+      const replyMarkup = JSON.stringify({
+        inline_keyboard: [[
+          { text: "✅ تأكيد الإشعار", callback_data: "confirm_receipt" }
+        ]]
+      });
+
+      const API = 'https://api.telegram.org/bot' + BOT_TOKEN;
+      const attempts = [];
+
+      if (prepared.isImage){
+        attempts.push({
+          label: 'photo/compressed',
+          url: API + '/sendPhoto',
+          build: () => {
+            const fd = new FormData();
+            fd.append('chat_id', CHAT_ID);
+            fd.append('photo', prepared.file);
+            fd.append('caption', caption);
+            fd.append('reply_markup', replyMarkup);
+            return fd;
+          }
+        });
+      }
+
+      attempts.push({
+        label: 'document/original',
+        url: API + '/sendDocument',
+        build: () => {
+          const fd = new FormData();
+          fd.append('chat_id', CHAT_ID);
+          fd.append('document', selectedFile);
+          fd.append('caption', caption);
+          fd.append('reply_markup', replyMarkup);
+          return fd;
+        }
+      });
+
+      if (prepared.isImage){
+        attempts.push({
+          label: 'document/compressed',
+          url: API + '/sendDocument',
+          build: () => {
+            const fd = new FormData();
+            fd.append('chat_id', CHAT_ID);
+            fd.append('document', prepared.file);
+            fd.append('caption', caption);
+            fd.append('reply_markup', replyMarkup);
+            return fd;
+          }
+        });
+      }
+
+      attempts.push({
+        label: 'text-only',
+        url: API + '/sendMessage',
+        build: () => {
+          const fd = new FormData();
+          fd.append('chat_id', CHAT_ID);
+          fd.append('text', caption + '\n⚠️ تعذر رفع الصورة');
+          fd.append('reply_markup', replyMarkup);
+          return fd;
+        }
+      });
+
+      let lastError = null;
+      let succeeded = false;
+
+      for (const attempt of attempts){
+        for (let retry = 1; retry <= 2; retry++){
+          try {
+            const res = await fetchWithTimeout(attempt.url, {
+              method: 'POST',
+              body: attempt.build(),
+              cache: 'no-store'
+            }, 45000);
+
+            let data = null;
+            try { data = await res.json(); } catch(_) {}
+
+            if (res.ok && data && data.ok){
+              succeeded = true;
+              break;
+            }
+            lastError = new Error((data && data.description) || ('HTTP ' + res.status));
+          } catch (err){
+            lastError = err;
+          }
+
+          if (retry < 2){
+            await new Promise(r => setTimeout(r, 1200 * retry));
+          }
+        }
+        if (succeeded) break;
+      }
+
+      if (!succeeded){
+        throw new Error(lastError && lastError.message ? lastError.message : 'فشل الاتصال');
       }
 
       setLocked();
-
       pushToSheet({
         name: name,
         method: method,
@@ -1140,6 +1573,7 @@ body{
         'error'
       );
     } finally {
+      loadingOverlay.classList.remove('show');
       removeBtn.disabled = false;
       updateSendButton();
     }
